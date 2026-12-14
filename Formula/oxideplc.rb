@@ -1,9 +1,9 @@
 class Oxideplc < Formula
   desc "Compile bounded Rust into experimental PLC source"
   homepage "https://github.com/oxide-plc/oxide-plc"
-  url "https://github.com/oxide-plc/oxide-plc/archive/3e53e782573e64272a6561d48cb2d864f4f6a3d3839245cee1e3556dac772d28.tar.gz"
-  version "1.0.0-alpha.1"
-  sha256 "b74b4a881ecd6ca9de621d32c74d9403bfab0523e48de89e7e413118754df991"
+  url "https://github.com/oxide-plc/oxide-plc/archive/00748f5d2f1498545b01417a7b4aa2fb9995f3a299370cf34c904732c5541cbf.tar.gz"
+  version "1.0.0-alpha.2"
+  sha256 "0d92c7af780c417d03353b114bc96d9c2dfaa38783822d064567e6ec72c0bad9"
   license "Apache-2.0"
 
   depends_on "rust" => :build
@@ -14,7 +14,7 @@ class Oxideplc < Formula
   end
 
   test do
-    assert_equal "oxideplc 1.0.0-alpha.1", shell_output("#{bin}/oxideplc --version").strip
+    assert_equal "oxideplc 1.0.0-alpha.2", shell_output("#{bin}/oxideplc --version").strip
     (testpath/"input.rs").write "pub fn gate(a: bool, b: bool) -> bool { a && b }"
     system bin/"oxideplc", "build", "input.rs", "--target", "s7-1500", "--output", "output.scl"
     assert_match "FUNCTION", (testpath/"output.scl").read
